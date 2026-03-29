@@ -1,0 +1,11 @@
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:models="using:AvaloniaApplication.Models">
+
+  <TreeDataTemplate x:Key="TreeNodeTemplate" 
+                     ItemsSource="{Binding Children}"
+                     x:DataType="models:TreeNode">
+      <TextBlock Text="{Binding Name}"/>
+  </TreeDataTemplate>
+
+</ResourceDictionary>

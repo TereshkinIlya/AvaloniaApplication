@@ -1,0 +1,34 @@
+﻿<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="AvaloniaApplication.App"
+             xmlns:controls="using:AvaloniaApplication.UserControls"
+             xmlns:converters="using:AvaloniaApplication.Converters"
+             xmlns:local="using:AvaloniaApplication"
+             RequestedThemeVariant="Default">
+             <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
+
+    <Application.DataTemplates>
+        <local:ViewLocator/>
+    </Application.DataTemplates>
+
+    <Application.Resources>
+        <ResourceDictionary>
+            
+            <converters:LevelToMarginConverter x:Key="LevelToMarginConverter"/>
+
+            <ResourceDictionary.MergedDictionaries>
+				<ResourceInclude Source="avares://AvaloniaApplication/Templates/TreeNodeTemplate.axaml"/>
+                <ResourceInclude Source="avares://AvaloniaApplication/Templates/CustomTreeView.axaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+        </ResourceDictionary>
+    </Application.Resources>
+
+  
+    <Application.Styles>
+        <FluentTheme />
+        <StyleInclude Source="avares://AvaloniaApplication/Styles/SplitterStyle.axaml"/>
+        <StyleInclude Source="avares://AvaloniaApplication/Styles/TabControlStyle.axaml"/>
+        <StyleInclude Source="avares://AvaloniaApplication/Styles/ScrollViewerStyles.axaml"/>
+    </Application.Styles>
+</Application>

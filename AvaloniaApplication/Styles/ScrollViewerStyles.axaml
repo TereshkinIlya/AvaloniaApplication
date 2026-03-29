@@ -1,0 +1,41 @@
+﻿<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Design.PreviewWith>
+    <Border Padding="20">
+      <!-- Add Controls for Previewer Here -->
+    </Border>
+  </Design.PreviewWith>
+
+    <!-- Отключаем авто-скрытие (чтобы скролл был всегда виден) -->
+    <Style Selector="ScrollViewer.modern">
+        <Setter Property="AllowAutoHide" Value="False"/>
+    </Style>
+    
+    <!-- Делаем скроллбар тонким (8px) -->
+    <Style Selector="ScrollViewer.modern ScrollBar[Orientation=Vertical]">
+        <Setter Property="Width" Value="8"/>
+        <Setter Property="MinWidth" Value="8"/>
+    </Style>
+    
+    <Style Selector="ScrollViewer.modern ScrollBar[Orientation=Horizontal]">
+        <Setter Property="Height" Value="8"/>
+        <Setter Property="MinHeight" Value="8"/>
+    </Style>
+    
+    <!-- Ползунок (Thumb): прозрачный в покое, ярче при наведении/нажатии -->
+    <Style Selector="ScrollViewer.modern ScrollBar Thumb">
+        <Setter Property="Background" Value="#26000000"/> 
+    </Style>
+    <Style Selector="ScrollViewer.modern ScrollBar Thumb:pointerover">
+        <Setter Property="Background" Value="#80000000"/> 
+    </Style>
+    <Style Selector="ScrollViewer.modern ScrollBar Thumb:pressed">
+        <Setter Property="Background" Value="#B3000000"/> 
+    </Style>
+    
+    <!-- Скрываем стрелки (кнопки увеличения/уменьшения) -->
+    <Style Selector="ScrollViewer.modern ScrollBar /template/ RepeatButton">
+        <Setter Property="IsVisible" Value="False"/>
+    </Style>
+
+</Styles>

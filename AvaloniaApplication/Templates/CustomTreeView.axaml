@@ -1,0 +1,127 @@
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="using:AvaloniaApplication.Controls"
+                    xmlns:converters="using:AvaloniaApplication.Converters"
+                    xmlns:svg="using:Avalonia.Svg.Skia">
+
+    <converters:LevelToMarginConverter x:Key="LevelToMarginConverter"/>
+
+    <!-- Тема для CustomTreeView -->
+    <ControlTheme x:Key="{x:Type local:CustomTreeView}" 
+                  TargetType="local:CustomTreeView"
+                  BasedOn="{StaticResource {x:Type TreeView}}"/>
+
+    <!-- Тема для TreeViewItem -->
+    <ControlTheme x:Key="CustomTreeViewItemTheme" 
+                  TargetType="TreeViewItem"
+                  BasedOn="{StaticResource {x:Type TreeViewItem}}">
+        
+        <!-- Margin управляет отступами -->
+        <Setter Property="Margin">
+            <Setter.Value>
+                <MultiBinding Converter="{StaticResource LevelToMarginConverter}">
+                    <Binding Path="(TreeViewItem.Level)" 
+                             RelativeSource="{RelativeSource Self}"/>
+                </MultiBinding>
+            </Setter.Value>
+        </Setter>
+        
+        <Setter Property="Template">
+             <Setter.Value>
+                <ControlTemplate>
+                    <StackPanel>
+                        <Border Name="SelectionBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                Padding="{TemplateBinding Padding}">
+                            <Grid Name="PART_HeaderGrid"
+                                  ColumnDefinitions="Auto, *">
+                        
+                                <!-- ToggleButton с SVG иконками -->
+                                <ToggleButton Name="PART_ExpandCollapseChevron"
+                                              Grid.Column="0"
+                                              Padding="8 4"
+                                              Background="Transparent"
+                                              IsChecked="{TemplateBinding IsExpanded, Mode=TwoWay}">
+
+                                    <!-- Панель для переключения между двумя SVG -->
+                                    <Panel>
+                                        <!-- SVG для свернутого состояния (виден, когда IsChecked = False) -->
+                                        <svg:Svg x:Name="CollapsedIcon"
+                                                 Path="/Assets/doodle_close_node.svg"
+                                                 Width="17"
+                                                 Height="17"
+                                                 Stretch="Uniform">
+                                            <svg:Svg.Styles>
+                                                <Style Selector="svg|Svg">
+                                                    <Setter Property="IsVisible" Value="True"/>
+                                                </Style>
+                                                <Style Selector="ToggleButton:checked svg|Svg#CollapsedIcon">
+                                                    <Setter Property="IsVisible" Value="False"/>
+                                                </Style>
+                                            </svg:Svg.Styles>
+                                        </svg:Svg>
+                                
+                                        <!-- SVG для раскрытого состояния (виден, когда IsChecked = True) -->
+                                        <svg:Svg x:Name="ExpandedIcon"
+                                                 Path="/Assets/doodle_open_node.svg"
+                                                 Width="17"
+                                                 Height="17"
+                                                 Stretch="Uniform">
+                                            <svg:Svg.Styles>
+                                                <Style Selector="svg|Svg#ExpandedIcon">
+                                                    <Setter Property="IsVisible" Value="False"/>
+                                                </Style>
+                                                <Style Selector="ToggleButton:checked svg|Svg#ExpandedIcon">
+                                                    <Setter Property="IsVisible" Value="True"/>
+                                                </Style>
+                                            </svg:Svg.Styles>
+                                        </svg:Svg>
+                                    </Panel>
+
+                                    <!-- ПЕРЕОПРЕДЕЛЯЕМ СТАНДАРТНЫЕ ЦВЕТА -->
+                                    <ToggleButton.Styles>
+                                        <!-- Переопределяем фон ContentPresenter в разных состояниях -->
+                                        <Style Selector="ToggleButton /template/ ContentPresenter#PART_ContentPresenter">
+                                            <Setter Property="Background" Value="Transparent"/>
+                                            <Setter Property="BorderBrush" Value="Transparent"/>
+                                        </Style>
+                                        <Style Selector="ToggleButton:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                                            <Setter Property="Background" Value="Transparent"/>
+                                        </Style>
+                                        <Style Selector="ToggleButton:pressed /template/ ContentPresenter#PART_ContentPresenter">
+                                            <Setter Property="Background" Value="Transparent"/>
+                                        </Style>
+                                        <Style Selector="ToggleButton:checked /template/ ContentPresenter#PART_ContentPresenter">
+                                            <Setter Property="Background" Value="Transparent"/>
+                                        </Style>
+                                        <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                                            <Setter Property="Background" Value="Transparent"/>
+                                        </Style>
+                                    </ToggleButton.Styles>
+                                    
+                                </ToggleButton>
+                        
+                                <ContentPresenter Name="PART_HeaderPresenter"
+                                                  Grid.Column="1"
+                                                  Content="{TemplateBinding Header}"
+                                                  ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                                  HorizontalAlignment="Left"
+                                                  VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                        <ItemsPresenter Name="PART_ItemsPresenter"
+                                        IsVisible="{TemplateBinding IsExpanded}"/>
+                    </StackPanel>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </ControlTheme>
+
+    <Style Selector="local|CustomTreeView TreeViewItem"
+           x:Key="CustomTreeViewItemStyle">
+        <Setter Property="Theme" Value="{StaticResource CustomTreeViewItemTheme}"/>
+    </Style>
+
+</ResourceDictionary>

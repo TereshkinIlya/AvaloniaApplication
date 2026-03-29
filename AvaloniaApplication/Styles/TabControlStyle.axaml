@@ -1,0 +1,165 @@
+﻿<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  
+    <!-- БАЗОВЫЙ СТИЛЬ для вкладок - шаблон ОДИН раз -->
+    <Style Selector="TabItem.css-tab">
+        <!-- Шаблон - определяется ОДИН раз -->
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Name="tabBorder"
+                        Background="{TemplateBinding Background}"
+                        CornerRadius="4,4,0,0"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="1,1,1,0"
+                        Margin="0,0,2,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="16"/> <!-- Фиксированная ширина для кнопки -->
+                        </Grid.ColumnDefinitions>
+                        
+                        <!-- Текст заголовка -->
+                        <TextBlock Grid.Column="0"
+                                   Name="HeaderText"
+                                   Text="{Binding $parent[TabItem].Header}"
+                                   Foreground="{TemplateBinding Foreground}"
+                                   FontSize="14"
+                                   FontWeight="{TemplateBinding FontWeight}"
+                                   VerticalAlignment="Center"
+                                   Margin="16,8,8,8"/>
+                        
+                        <!-- Контейнер для кнопки закрытия с фиксированной шириной -->
+                        <Grid Grid.Column="1"
+                              Width="16"
+                              Height="16"
+                              Margin="0,0,16,0"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center">
+                            <!-- Прозрачная заглушка для сохранения размера -->
+                            <TextBlock Text="✕"
+                                       FontSize="12"
+                                       Foreground="Transparent"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       IsVisible="True"/>
+                            
+                            <!-- Кнопка закрытия -->
+                            <Button Name="CloseButton"
+                                    Width="16"
+                                    Height="16"
+                                    Padding="0"
+                                    Background="Transparent"
+                                    BorderThickness="0"
+                                    Cursor="Arrow"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center">
+                                <TextBlock Text="✕"
+                                           FontSize="12"
+                                           Foreground="{TemplateBinding Foreground}"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+                            </Button>
+                        </Grid>
+                    </Grid>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        
+        <!-- Базовые значения свойств -->
+        <Setter Property="Background" Value="#f9f9f9"/>
+        <Setter Property="BorderBrush" Value="#e0e0e0"/>
+        <Setter Property="Foreground" Value="#888"/>
+        <Setter Property="Cursor" Value="Arrow"/>
+        <Setter Property="Height" Value="30"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="FontWeight" Value="Normal"/>
+    </Style>
+    
+    <!-- СТИЛЬ для кнопки закрытия - прозрачная по умолчанию (невидимая, но место занимает) -->
+    <Style Selector="TabItem.css-tab Button#CloseButton">
+        <Setter Property="Opacity" Value="0"/>
+        <Setter Property="IsHitTestVisible" Value="False"/> <!-- Не реагирует на клики, когда невидима -->
+    </Style>
+    
+    <!-- ОТДЕЛЬНЫЙ СТИЛЬ: при наведении на неактивную вкладку -->
+    <Style Selector="TabItem.css-tab:not(:selected):pointerover">
+        <Setter Property="Background" Value="#ddd"/>
+        <Setter Property="BorderBrush" Value="#ccc"/>
+        <Setter Property="Foreground" Value="#666"/>
+    </Style>
+    
+    <!-- Показываем кнопку закрытия при наведении на неактивную вкладку -->
+    <Style Selector="TabItem.css-tab:not(:selected):pointerover Button#CloseButton">
+        <Setter Property="Opacity" Value="1"/>
+        <Setter Property="IsHitTestVisible" Value="True"/> <!-- Реагирует на клики, когда видима -->
+    </Style>
+    
+    <!-- ОТДЕЛЬНЫЙ СТИЛЬ: активная вкладка -->
+    <Style Selector="TabItem.css-tab:selected">
+        <Setter Property="Background" Value="#f1f1f1"/>
+        <Setter Property="BorderBrush" Value="#ccc"/>
+        <Setter Property="Foreground" Value="#444"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+    </Style>
+    
+    <!-- Активная вкладка - кнопка закрытия ВСЕГДА ВИДНА -->
+    <Style Selector="TabItem.css-tab:selected Button#CloseButton">
+        <Setter Property="Opacity" Value="1"/>
+        <Setter Property="IsHitTestVisible" Value="True"/>
+    </Style>
+    
+    <!-- Активная вкладка при наведении - НЕ меняет цвет фона -->
+    <Style Selector="TabItem.css-tab:selected:pointerover">
+        <Setter Property="Background" Value="#f1f1f1"/>
+        <Setter Property="BorderBrush" Value="#ccc"/>
+        <Setter Property="Foreground" Value="#444"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+    </Style>
+    
+    <!-- ОТДЕЛЬНЫЙ СТИЛЬ: кнопка закрытия при наведении -->
+    <Style Selector="TabItem.css-tab Button#CloseButton:pointerover">
+        <Setter Property="Background" Value="#ff4444"/>
+        <Setter Property="Foreground" Value="White"/>
+    </Style>
+
+    <!-- СТИЛЬ для вкладки с плюсиком -->
+    <Style Selector="TabItem.plus-tab">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid Width="32" Height="32" Margin="5,4,0,0">
+                    <Border Name="PlusBorder"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="16"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="1">
+                        <TextBlock Text="+"
+                                   Foreground="{TemplateBinding Foreground}"
+                                   FontSize="20"
+                                   FontWeight="Bold"
+                                   VerticalAlignment="Center"
+                                   HorizontalAlignment="Center"/>
+                    </Border>
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+        
+        <!-- Базовые значения -->
+        <Setter Property="Background" Value="#f9f9f9"/>
+        <Setter Property="BorderBrush" Value="#e0e0e0"/>
+        <Setter Property="Foreground" Value="#888"/>
+        <Setter Property="Cursor" Value="Arrow"/>
+    </Style>
+    
+    <!-- ОТДЕЛЬНЫЙ СТИЛЬ: плюсик при наведении -->
+    <Style Selector="TabItem.plus-tab:pointerover">
+        <Setter Property="Background" Value="#ddd"/>
+        <Setter Property="BorderBrush" Value="#ccc"/>
+        <Setter Property="Foreground" Value="#666"/>
+    </Style>
+    
+    <!-- СТИЛЬ для TabControl -->
+    <Style Selector="TabControl.css-tabcontrol">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+    </Style>
+</Styles>
